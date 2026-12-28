@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Parallax · A 48-second tour</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 0 0,#201d37 0%,#0d0e19 62%);color:#f4f2ff;min-height:100vh;font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+main{width:min(94%,1260px);margin:auto;padding:24px 0 48px}
+header,nav,.brand,.label,footer{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header,.label,footer{justify-content:space-between}
+.brand{gap:11px;font-size:25px;font-weight:650;letter-spacing:-1px}
+a{color:#cfc1ff;text-underline-offset:4px}
+a:hover{color:#fff}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid #e8d4ff;outline-offset:3px}
+nav{font-size:15px}
+.primary{padding:10px 16px;color:#191531;background:#bdadff;border-radius:10px;text-decoration:none;font-weight:600}
+.primary:hover{color:#191531;background:#d7ceff}
+h1{font:normal clamp(33px,4.5vw,60px)/1.12 Georgia,serif;letter-spacing:-1.5px;color:#fffbf4;margin:45px 0 10px}
+h1 span{color:#cbbafe}
+p{color:#c0c0d9;margin:0 0 22px;max-width:72ch}
+.player{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(300px,1fr);gap:18px;align-items:stretch}
+video{display:block;width:100%;aspect-ratio:16/9;background:#10111e;border-radius:17px;border:1px solid #3a3755}
+aside{display:flex;flex-direction:column;min-height:0;border-radius:17px;border:1px solid #373650;background:#171827;padding:16px 11px 12px}
+.label{padding:0 8px 12px;color:#b7b4d3;font-size:13px}
+.label h2{font-size:18px;letter-spacing:-.35px;color:#f7f5ff;margin:0}
+ol{margin:0;list-style:none;padding:0 4px;flex:1 1 0;overflow:auto;scrollbar-color:#5b567d #171827}
+button{display:flex;align-items:baseline;gap:12px;border:0;text-align:left;width:100%;cursor:pointer;color:#cac9e3;background:transparent;font:inherit;font-size:14px;padding:11px;border-radius:9px}
+button:hover{background:#24243a}
+button[aria-current]{background:#302c4b;color:white}
+button:focus-visible{outline-offset:-2px}
+time,code{color:#bfaeff;font:13px ui-monospace,monospace}
+footer{font-size:14px;color:#afacc9;padding:20px 1px;align-items:flex-start}
+footer div{display:flex;gap:13px;flex-wrap:wrap}
+details{padding:17px 0;border-top:1px solid #34334c;font-size:15px}
+summary{cursor:pointer;color:#ded8fa;font-weight:600}
+details p{margin:14px 0;max-width:87ch}
+@media(max-width:860px){
+  .player{grid-template-columns:1fr}
+  ol{flex:initial;max-height:250px}
+  h1{margin-top:30px}
+  footer{gap:8px}
+  main{width:92%;padding-top:18px}
+}
+@media(max-width:550px){nav{font-size:13px;gap:10px}.primary{padding:8px 10px}header{gap:12px}.brand{font-size:22px}p{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true" fill="none"><circle cx="20" cy="20" r="13.5" stroke="#c3b4ff" stroke-width="2"/><ellipse cx="20" cy="21" rx="21" ry="6.5" transform="rotate(-33 20 21)" stroke="#c3b4ff" stroke-width="1.8"/><path d="M29 0Q29 8 37 8Q29 8 29 16Q29 8 21 8Q29 8 29 0" fill="#ffdfb3"/></svg>Parallax</div>
+    <nav aria-label="Try Parallax"><a href="Parallax.html#connector">Explore the replay</a><a class="primary" href="Parallax.html">Open the app ↗</a></nav>
+  </header>
+  <h1>Can the README say <span>“half the time”?</span></h1>
+  <p>Parallax checks performance claims against each workload. This local tour uses measured timings and a simulated Sprites connector.</p>
+  <div class="player">
+    <video id="film" controls playsinline preload="metadata" poster="evidence/poster.jpg" aria-label="Parallax offline walkthrough, silent with visible captions">
+      <source src="evidence/walkthrough.mp4" type="video/mp4">
+      <a href="evidence/walkthrough.mp4">Open the MP4</a>
+    </video>
+    <aside aria-labelledby="transcript">
+      <div class="label"><h2 id="transcript">Transcript</h2><span>Jump to a scene</span></div>
+      <ol><li><button aria-controls="film"><time datetime="PT0S">0:00</time><span>Does a sliding filter cut compute time in half at every width?</span></button></li>
+<li><button aria-controls="film"><time datetime="PT4S">0:04</time><span>Two algorithms process eight tiles of a NASA star map.</span></button></li>
+<li><button aria-controls="film"><time datetime="PT8S">0:08</time><span>Across 24 pairs, the median time saved was 59.08%.</span></button></li>
+<li><button aria-controls="film"><time datetime="PT12S">0:12</time><span>At 3px it was only 30.44%. The claim fails.</span></button></li>
+<li><button aria-controls="film"><time datetime="PT16S">0:16</time><span>Open the 3px row to check all eight pairs of timings.</span></button></li>
+<li><button aria-controls="film"><time datetime="PT20S">0:20</time><span>At 7px and 15px, both medians clear 50% in this run.</span></button></li>
+<li><button aria-controls="film"><time datetime="PT24S">0:24</time><span>Save the goal, verdict and source rows together.</span></button></li>
+<li><button aria-controls="film"><time datetime="PT28S">0:28</time><span>In this offline replay, a 32% test passes on nine pairs.</span></button></li>
+<li><button aria-controls="film"><time datetime="PT32S">0:32</time><span>A simulated denial hides the report until a fresh read.</span></button></li>
+<li><button aria-controls="film"><time datetime="PT36S">0:36</time><span>After 15 more pairs, 3px falls from 32.47% to 30.44%.</span></button></li>
+<li><button aria-controls="film"><time datetime="PT40S">0:40</time><span>The agent still flags the claim that lost support.</span></button></li>
+<li><button aria-controls="film"><time datetime="PT44S">0:44</time><span>Rerun both filters and inspect the raw timing blocks.</span></button></li></ol>
+    </aside>
+  </div>
+  <footer>
+    <span>48 seconds · Silent · Open captions</span>
+    <div><a href="evidence/walkthrough.mp4" download>Video</a><a href="evidence/walkthrough.vtt" download>WebVTT</a><a href="evidence/walkthrough.srt" download>SRT</a><a href="DEMO.md">Visual description</a></div>
+  </footer>
+  <details><summary>What was measured?</summary>
+    <p>The local Node run compared direct and sliding sums on eight tiles of a NASA star map. Median savings were 30.44% at 3px, 59.08% at 7px and 79.81% at 15px. The 59.08% pooled median hides the 3px miss. Measurements vary by device. <a href="METHOD.md">Read the method</a>.</p>
+    <p>The replay uses the first three tiles, then all eight. It simulates discovery and GitHub responses, including a denial. The 32% threshold was chosen after seeing these results to illustrate a change. <a href="evidence/replay.json">Inspect the test receipt</a>.</p>
+  </details>
+  <p id="feedback" role="status"></p>
+</main>
+<script>
+const film=document.getElementById('film')
+const buttons=Array.from(document.querySelectorAll('ol button'))
+const panel=document.querySelector('ol')
+let current=-1
+function sync() {
+  const i=Math.min(buttons.length-1,Math.floor(film.currentTime/4))
+  if(i===current || !buttons[i]) return
+  if(current>=0) buttons[current].removeAttribute('aria-current')
+  current=i
+  const button=buttons[i]
+  button.setAttribute('aria-current','time')
+  const box=button.getBoundingClientRect(), area=panel.getBoundingClientRect()
+  if(!panel.matches(':focus-within') && !panel.matches(':hover') && (box.bottom>area.bottom || box.top<area.top))
+    panel.scrollTop+=box.top-area.top-panel.clientHeight/3
+}
+buttons.forEach((button,i)=>button.addEventListener('click',async ()=>{
+  try {
+    film.currentTime=i*4
+    sync()
+    await film.play()
+  } catch {
+    document.getElementById('feedback').textContent='Use the video link below the player to view the MP4.'
+  }
+}))
+film.addEventListener('timeupdate',sync)
+film.addEventListener('seeked',sync)
+sync()
+</script>
+</body>
+</html>

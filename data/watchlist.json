@@ -1,0 +1,5 @@
+[
+  {"name":"README headline","target":50,"minimum":3,"widths":["3px","7px","15px"]},
+  {"name":"Wide filters","target":50,"minimum":3,"widths":["7px","15px"]},
+  {"name":"Regression check","target":32,"minimum":3,"widths":["3px","7px","15px"]}
+]

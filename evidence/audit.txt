@@ -1,0 +1,6 @@
+recorded · matched values 4718592 · pairs 24
+3px, 7px, 15px, pooled (% saved): 30.4375, 59.0755, 79.8059, 59.0755
+50% target: Revise
+browser-run · matched values 4718592 · pairs 24
+3px, 7px, 15px, pooled (% saved): 26.3158, 53.8349, 74.8913, 53.8349
+50% target: Revise

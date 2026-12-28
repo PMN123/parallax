@@ -1,0 +1,444 @@
+{
+  "runtime": "browser",
+  "decoder": "Canvas 2D",
+  "sourceSha256": "8d2e7e8d515e238deaf90e2b7fb11b2838b6e8db64f933a57540d894468148aa",
+  "redChannelSha256": "2be9f83ca3ff48b387bfff0dcc923e4811e3a6fa507db114dea5a35b67207175",
+  "input": "NASA SVS 4851 · celestial map · 1024 by 512 · red channel",
+  "method": "Direct vs sliding two-pass square sums. Times in microseconds per eight passes. Median of three blocks. One warmup per implementation per tile and size. Compare every pixel of the last output of each block.",
+  "passes": 8,
+  "samples": [
+    {
+      "x": 0,
+      "y": 0,
+      "width": 3,
+      "order": "AB",
+      "a": [
+        5000,
+        4500,
+        3700
+      ],
+      "b": [
+        3600,
+        3000,
+        2600
+      ],
+      "matched": 196608,
+      "expected": 196608
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 7,
+      "order": "AB",
+      "a": [
+        8700,
+        9100,
+        6100
+      ],
+      "b": [
+        3500,
+        2900,
+        2700
+      ],
+      "matched": 196608,
+      "expected": 196608
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "width": 15,
+      "order": "AB",
+      "a": [
+        13400,
+        10700,
+        10800
+      ],
+      "b": [
+        2600,
+        2700,
+        2900
+      ],
+      "matched": 196608,
+      "expected": 196608
+    },
+    {
+      "x": 256,
+      "y": 0,
+      "width": 3,
+      "order": "BA",
+      "a": [
+        3500,
+        3800,
+        3900
+      ],
+      "b": [
+        2800,
+        2700,
+        3100
+      ],
+      "matched": 196608,
+      "expected": 196608
+    },
+    {
+      "x": 256,
+      "y": 0,
+      "width": 7,
+      "order": "BA",
+      "a": [
+        6200,
+        6000,
+        6100
+      ],
+      "b": [
+        2800,
+        2800,
+        2900
+      ],
+      "matched": 196608,
+      "expected": 196608
+    },
+    {
+      "x": 256,
+      "y": 0,
+      "width": 15,
+      "order": "BA",
+      "a": [
+        11600,
+        10900,
+        11500
+      ],
+      "b": [
+        3100,
+        2900,
+        2900
+      ],
+      "matched": 196608,
+      "expected": 196608
+    },
+    {
+      "x": 512,
+      "y": 0,
+      "width": 3,
+      "order": "AB",
+      "a": [
+        4700,
+        4500,
+        3700
+      ],
+      "b": [
+        2600,
+        2700,
+        2900
+      ],
+      "matched": 196608,
+      "expected": 196608
+    },
+    {
+      "x": 512,
+      "y": 0,
+      "width": 7,
+      "order": "AB",
+      "a": [
+        6200,
+        6100,
+        5900
+      ],
+      "b": [
+        2900,
+        2900,
+        2800
+      ],
+      "matched": 196608,
+      "expected": 196608
+    },
+    {
+      "x": 512,
+      "y": 0,
+      "width": 15,
+      "order": "AB",
+      "a": [
+        12600,
+        11600,
+        11000
+      ],
+      "b": [
+        2600,
+        3200,
+        2600
+      ],
+      "matched": 196608,
+      "expected": 196608
+    },
+    {
+      "x": 768,
+      "y": 0,
+      "width": 3,
+      "order": "BA",
+      "a": [
+        3900,
+        3400,
+        3500
+      ],
+      "b": [
+        2700,
+        2700,
+        2700
+      ],
+      "matched": 196608,
+      "expected": 196608
+    },
+    {
+      "x": 768,
+      "y": 0,
+      "width": 7,
+      "order": "BA",
+      "a": [
+        7400,
+        5700,
+        5600
+      ],
+      "b": [
+        3200,
+        3300,
+        2500
+      ],
+      "matched": 196608,
+      "expected": 196608
+    },
+    {
+      "x": 768,
+      "y": 0,
+      "width": 15,
+      "order": "BA",
+      "a": [
+        10500,
+        10700,
+        10800
+      ],
+      "b": [
+        2700,
+        2700,
+        2700
+      ],
+      "matched": 196608,
+      "expected": 196608
+    },
+    {
+      "x": 0,
+      "y": 256,
+      "width": 3,
+      "order": "AB",
+      "a": [
+        4200,
+        3800,
+        3300
+      ],
+      "b": [
+        2800,
+        2900,
+        2500
+      ],
+      "matched": 196608,
+      "expected": 196608
+    },
+    {
+      "x": 0,
+      "y": 256,
+      "width": 7,
+      "order": "AB",
+      "a": [
+        5600,
+        5600,
+        5600
+      ],
+      "b": [
+        2800,
+        2600,
+        2500
+      ],
+      "matched": 196608,
+      "expected": 196608
+    },
+    {
+      "x": 0,
+      "y": 256,
+      "width": 15,
+      "order": "AB",
+      "a": [
+        11400,
+        10400,
+        10400
+      ],
+      "b": [
+        3500,
+        2700,
+        3200
+      ],
+      "matched": 196608,
+      "expected": 196608
+    },
+    {
+      "x": 256,
+      "y": 256,
+      "width": 3,
+      "order": "BA",
+      "a": [
+        3400,
+        4300,
+        3600
+      ],
+      "b": [
+        2600,
+        2600,
+        2800
+      ],
+      "matched": 196608,
+      "expected": 196608
+    },
+    {
+      "x": 256,
+      "y": 256,
+      "width": 7,
+      "order": "BA",
+      "a": [
+        6200,
+        5600,
+        5600
+      ],
+      "b": [
+        2900,
+        2600,
+        2600
+      ],
+      "matched": 196608,
+      "expected": 196608
+    },
+    {
+      "x": 256,
+      "y": 256,
+      "width": 15,
+      "order": "BA",
+      "a": [
+        11100,
+        10000,
+        10300
+      ],
+      "b": [
+        2600,
+        2500,
+        2600
+      ],
+      "matched": 196608,
+      "expected": 196608
+    },
+    {
+      "x": 512,
+      "y": 256,
+      "width": 3,
+      "order": "AB",
+      "a": [
+        3400,
+        3400,
+        3500
+      ],
+      "b": [
+        2500,
+        2700,
+        2600
+      ],
+      "matched": 196608,
+      "expected": 196608
+    },
+    {
+      "x": 512,
+      "y": 256,
+      "width": 7,
+      "order": "AB",
+      "a": [
+        5900,
+        6000,
+        6000
+      ],
+      "b": [
+        2700,
+        2900,
+        2700
+      ],
+      "matched": 196608,
+      "expected": 196608
+    },
+    {
+      "x": 512,
+      "y": 256,
+      "width": 15,
+      "order": "AB",
+      "a": [
+        10900,
+        10000,
+        10800
+      ],
+      "b": [
+        3600,
+        2600,
+        2600
+      ],
+      "matched": 196608,
+      "expected": 196608
+    },
+    {
+      "x": 768,
+      "y": 256,
+      "width": 3,
+      "order": "BA",
+      "a": [
+        3600,
+        3500,
+        3300
+      ],
+      "b": [
+        3200,
+        2600,
+        2600
+      ],
+      "matched": 196608,
+      "expected": 196608
+    },
+    {
+      "x": 768,
+      "y": 256,
+      "width": 7,
+      "order": "BA",
+      "a": [
+        6100,
+        5900,
+        6000
+      ],
+      "b": [
+        2700,
+        2800,
+        2700
+      ],
+      "matched": 196608,
+      "expected": 196608
+    },
+    {
+      "x": 768,
+      "y": 256,
+      "width": 15,
+      "order": "BA",
+      "a": [
+        11300,
+        13100,
+        13500
+      ],
+      "b": [
+        2800,
+        2500,
+        2600
+      ],
+      "matched": 196608,
+      "expected": 196608
+    }
+  ],
+  "csv": "filter,tile,v1_us,v2_us,v1_setup,v2_setup,quality,order\n3px,tile-1,4500,3000,R1,R1,pass,AB\n7px,tile-1,8700,2900,R1,R1,pass,AB\n15px,tile-1,10800,2700,R1,R1,pass,AB\n3px,tile-2,3800,2800,R1,R1,pass,BA\n7px,tile-2,6100,2800,R1,R1,pass,BA\n15px,tile-2,11500,2900,R1,R1,pass,BA\n3px,tile-3,4500,2700,R1,R1,pass,AB\n7px,tile-3,6100,2900,R1,R1,pass,AB\n15px,tile-3,11600,2600,R1,R1,pass,AB\n3px,tile-4,3500,2700,R1,R1,pass,BA\n7px,tile-4,5700,3200,R1,R1,pass,BA\n15px,tile-4,10700,2700,R1,R1,pass,BA\n3px,tile-5,3800,2800,R1,R1,pass,AB\n7px,tile-5,5600,2600,R1,R1,pass,AB\n15px,tile-5,10400,3200,R1,R1,pass,AB\n3px,tile-6,3600,2600,R1,R1,pass,BA\n7px,tile-6,5600,2600,R1,R1,pass,BA\n15px,tile-6,10300,2600,R1,R1,pass,BA\n3px,tile-7,3400,2600,R1,R1,pass,AB\n7px,tile-7,6000,2700,R1,R1,pass,AB\n15px,tile-7,10800,2600,R1,R1,pass,AB\n3px,tile-8,3500,2600,R1,R1,pass,BA\n7px,tile-8,6000,2700,R1,R1,pass,BA\n15px,tile-8,13100,2600,R1,R1,pass,BA\n"
+}

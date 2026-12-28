@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:04,000
+Does a sliding filter cut compute
+time in half at every width?
+
+2
+00:00:04,000 --> 00:00:08,000
+Two algorithms process eight tiles
+of a NASA star map.
+
+3
+00:00:08,000 --> 00:00:12,000
+Across 24 pairs, the median time
+saved was 59.08%.
+
+4
+00:00:12,000 --> 00:00:16,000
+At 3px it was only 30.44%.
+The claim fails.
+
+5
+00:00:16,000 --> 00:00:20,000
+Open the 3px row to check all
+eight pairs of timings.
+
+6
+00:00:20,000 --> 00:00:24,000
+At 7px and 15px, both medians
+clear 50% in this run.
+
+7
+00:00:24,000 --> 00:00:28,000
+Save the goal, verdict and source
+rows together.
+
+8
+00:00:28,000 --> 00:00:32,000
+In this offline replay, a 32% test
+passes on nine pairs.
+
+9
+00:00:32,000 --> 00:00:36,000
+A simulated denial hides the
+report until a fresh read.
+
+10
+00:00:36,000 --> 00:00:40,000
+After 15 more pairs, 3px falls
+from 32.47% to 30.44%.
+
+11
+00:00:40,000 --> 00:00:44,000
+The agent still flags the claim
+that lost support.
+
+12
+00:00:44,000 --> 00:00:48,000
+Rerun both filters and inspect the
+raw timing blocks.

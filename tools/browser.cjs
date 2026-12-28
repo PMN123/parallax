@@ -1,0 +1,303 @@
+const {chromium}=require('playwright')
+const {spawn}=require('node:child_process')
+const {once}=require('node:events')
+const assert=require('node:assert/strict')
+const fs=require('node:fs/promises')
+const path=require('node:path')
+const {pathToFileURL}=require('node:url')
+const root=path.resolve(__dirname,'..')
+const abs=file=>path.resolve(root,file)
+const screenshot=async (p,file)=>p.screenshot({path:abs('evidence/'+file+'.png'),fullPage:true})
+async function testBrowser(){
+  let server,browser,watcher,trial
+  const errors=[], external=[]
+  try{
+    server=spawn('sh',['deploy/start.sh'],{cwd:root,env:{PATH:process.env.PATH,PORT:'0',TMPDIR:process.env.TMPDIR},stdio:['ignore','pipe','inherit']})
+    const [message]=await Promise.race([
+      once(server.stdout,'data',{signal:AbortSignal.timeout(5000)}),
+      once(server,'exit').then(()=>{throw Error('Server exited before listening')})
+    ])
+    const url=message.toString().trim().split(' ').at(-1)
+    assert.match(url,/^http:\/\/127\.0\.0\.1:\d+$/)
+    browser=await chromium.launch({headless:true,args:['--disable-background-networking']})
+    const context=await browser.newContext({viewport:{width:1440,height:960},reducedMotion:'reduce',acceptDownloads:true})
+    const allowed=new Set([url])
+    await context.route('**/*',route=>{
+      const u=new URL(route.request().url())
+      if(allowed.has(u.origin) || u.protocol==='file:') return route.continue()
+      external.push(u.origin)
+      return route.abort()
+    })
+    const p=await context.newPage()
+    p.on('pageerror',err=>{errors.push(err.message);console.warn(err.message)})
+    p.setDefaultTimeout(10000)
+    const click=key=>p.locator(`[data-act="${key}"]`).first().click()
+    const has=async (s,selector='body')=>assert.ok((await p.locator(selector).innerText()).includes(s),`Expected ${s}`)
+    const fits=async()=>assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth),false)
+    await p.goto(url)
+    assert.equal((await (await fetch(url+'/healthz')).json()).ready,true)
+    await p.waitForSelector('.Revise')
+    await has('59.08%','.pooled')
+    await has('30.44%','.barRow.miss')
+    await screenshot(p,'measured')
+    await p.setViewportSize({width:390,height:844})
+    await fits()
+    await screenshot(p,'measured-mobile')
+    await p.setViewportSize({width:1440,height:960})
+    const replay=async () => {
+      await click('flow')
+      await has('Offline connector replay')
+      await has('32.47%', '.rule[data-id="2"]')
+      assert.equal(await p.locator('.rule').count(),3)
+      const advance=()=>p.locator('.flowCall button').click()
+      await advance()
+      await has('No evidence served')
+      await has('503 · Paused')
+      assert.equal(await p.locator('.rule,.barRow,.wording').count(),0)
+      await advance()
+      await has('Was Supported','.rule.lost')
+      await has('32.47% → 30.44%','.rule.lost')
+      await has('59.08%','.flowCall')
+      for(const width of [320,375,390,660,768,900,1024,1440]){
+        await p.setViewportSize({width,height:960})
+        await fits()
+      }
+      await screenshot(p,'connector')
+      await p.locator('.rule.lost').focus()
+      await p.keyboard.press('Enter')
+      await p.waitForSelector('dialog[open]')
+      assert.equal(await p.locator('dialog tbody tr').count(),8)
+      await has('tile-8','dialog')
+      await p.keyboard.press('Escape')
+      await advance()
+      await has('comparison survives a restart')
+      await has('Was Supported','.rule.lost')
+      const trace=p.waitForEvent('download')
+      await click('receipt')
+      const json=JSON.parse(await fs.readFile(await (await trace).path(),'utf8'))
+      assert.deepEqual(json,JSON.parse(await fs.readFile(abs('evidence/replay.json'),'utf8')))
+      await click('watch')
+    }
+    await replay()
+    await click('narrow')
+    await has('Every selected filter size clears the goal.')
+    await has('8 outside scope')
+    assert.equal(await p.locator('.barRow').count(),3)
+    await click('edit')
+    await click('default')
+    await has('3px missed the goal.')
+    const measurementReport=p.waitForEvent('download')
+    await click('export')
+    await fs.copyFile(await (await measurementReport).path(),abs('evidence/measured.md'))
+    await click('measure')
+    await p.locator('.source').filter({hasText:'Device run'}).waitFor({timeout:35000})
+    await has('4,718,592 matching values','#foot')
+    await click('runs')
+    const raw=p.waitForEvent('download')
+    await click('raw')
+    const blocks=JSON.parse(await fs.readFile(await (await raw).path(),'utf8'))
+    assert.equal(blocks.samples.length,24)
+    assert.ok(blocks.samples.every(s=>s.matched===s.expected))
+    await fs.writeFile(abs('evidence/browser-run.json'),JSON.stringify(blocks,null,2)+'\n')
+    await click('source')
+    await click('restart')
+    await p.waitForSelector('.Supported')
+    await screenshot(p,'01-watch')
+    await click('advance')
+    await has('Cygnus got slower.')
+    await p.locator('#toast').evaluate(t=>t.textContent='')
+    await screenshot(p,'02-revision')
+    await p.setViewportSize({width:390,height:844})
+    await fits()
+    await screenshot(p,'03-mobile')
+    await click('excluded')
+    for (const reason of ['Duplicate of line 2','Quality failed','Setup mismatch']) await has(reason)
+    await fits()
+    await click('watch')
+    await p.setViewportSize({width:1440,height:960})
+    await p.locator('.change').click()
+    await has('7 pairs','dialog')
+    await screenshot(p,'04-pairs')
+    await click('close')
+    const download=p.waitForEvent('download')
+    await click('export')
+    const exported=await download
+    const report=await fs.readFile(await exported.path(),'utf8')
+    assert.match(report,/Previous verdict under this policy: Supported/)
+    assert.match(report,/Duplicate of line 2/)
+    await fs.writeFile(abs('evidence/review.md'),report)
+
+    await click('restart')
+    await click('save')
+    await click('save')
+    await has('already in your notebook','#toast')
+    await click('advance')
+    await has('saved claim needs review','.warning')
+    await click('edit')
+    await p.locator('[value="Cygnus"]').uncheck()
+    await p.locator('#policy button[type=submit]').click()
+    await has('Supported','.pill')
+    await has('saved claim needs review','.warning')
+    await click('book')
+    await has('Review needed · Supported → Revise')
+    await click('note')
+    await has('Original note','dialog')
+    await click('restore')
+    await has('Revise','.pill')
+    await p.reload()
+    await click('source')
+    await click('restart')
+    await click('advance')
+    await has('saved claim needs review','.warning')
+    await click('book')
+    await click('note')
+    await click('delete')
+    await click('confirm')
+    await has('notebook is empty')
+    await click('watch')
+    await click('edit')
+    await p.locator('[name=minimum]').fill('4')
+    await p.locator('#policy button[type=submit]').click()
+    await click('restart')
+    await has('Hold','.pill')
+    await click('edit')
+    await click('default')
+    await has('Supported','.pill')
+    await click('source')
+    const upload=buffer=>p.locator('#upload').setInputFiles({name:'example.csv',mimeType:'text/csv',buffer:Buffer.from(buffer)})
+    await upload('malformed')
+    await p.locator('.issue').filter({hasText:'File rejected'}).waitFor()
+    await has('File rejected','.issue')
+    const fixture=await fs.readFile(abs('data/demo.csv'),'utf8')
+    await upload(fixture)
+    await p.waitForSelector('.Revise')
+    await has('Local CSV','.tools')
+    await click('help')
+    await has('How Parallax works','dialog')
+    await click('close')
+
+    // Serve the actual watch handler on loopback, changing only the injected reader.
+    const {application}=await import('../server.mjs')
+    let input=fixture.split('\n').slice(0,10).join('\n')
+    watcher=await application({mode:'watch',readLocal:async()=>({csv:input})})
+    watcher.listen(0,'127.0.0.1')
+    await once(watcher,'listening')
+    const watchURL='http://127.0.0.1:'+watcher.address().port
+    allowed.add(watchURL)
+    await p.goto(watchURL)
+    await p.waitForSelector('.Supported')
+    await click('save')
+    input='invalid'
+    await p.waitForSelector('[role=alert]',{timeout:9000})
+    await has('Review paused')
+    assert.equal(await p.locator('.wording').count(),0)
+    input=fixture
+    await p.waitForSelector('.Revise',{timeout:9000})
+    await has('saved claim needs review','.warning')
+    await p.locator('a[href="/lab"]').click()
+    await has('Recorded on Node 22')
+    await p.locator('a[href="/"]').click()
+    await p.waitForSelector('.Revise')
+    await has('saved claim needs review','.warning')
+
+    // Real loopback HTTP and the real Sprite-mode handler. Discovery and
+    // transport are fully injected. No operator session or live gateway.
+    const {samples}=await import('./proof.mjs')
+    const {gitBlob}=await import('../gateway.mjs')
+    const baseline={csv:samples.first,sha:gitBlob(samples.first)}
+    const state={load:async()=>baseline,save:async()=>{}}
+    let calls=0
+    for (const deny of [false,true]) {
+      const config={repo:'example/log',connectionId:'conn_browser'}
+      const transport={
+        discover:async()=>({match:'connected',connector:{gateway_base_url:'http://sprite.internal/v1/gateway/github/conn_browser'}}),
+        fetchImpl:async()=>{
+          calls++
+          return deny ? new Response('private failure detail',{status:403}):
+            Response.json({type:'file',path:'data/observations.csv',sha:gitBlob(samples.full),encoding:'base64',
+              size:Buffer.byteLength(samples.full),content:Buffer.from(samples.full).toString('base64')})
+        }
+      }
+      trial=await application({mode:'sprite',config,transport,state})
+      trial.listen(0,'127.0.0.1')
+      await once(trial,'listening')
+      const testUrl='http://127.0.0.1:'+trial.address().port
+      allowed.add(testUrl)
+      await p.goto(testUrl)
+      if(!deny) {
+        await p.waitForSelector('.Revise')
+        await has('At startup only')
+        await has('1 withdrawn','.feedLine')
+        await click('flow')
+        await has('GitHub via Sprites','body')
+        await has('Was Supported','.rule.lost')
+        await has('96c62642e062','.blobLine')
+        await has('055a40d05e33','.blobLine')
+        await p.locator('.rule.lost').click()
+        await has('tile-8','dialog')
+        await click('close')
+        await click('reload')
+        await p.waitForSelector('.Revise')
+        await click('save')
+        await click('book')
+        await p.setViewportSize({width:320,height:790})
+        await fits()
+        await p.setViewportSize({width:1440,height:960})
+      } else {
+        await p.waitForSelector('[role=alert]')
+        await has('DENIED')
+        await click('flow')
+        await has('Review paused')
+        assert.equal(await p.locator('.wording,.rule,.barRow').count(),0)
+        assert.doesNotMatch(await p.locator('body').innerText(),/private failure detail|conn_browser|sample.csv/)
+      }
+      assert.equal(calls,deny?2:1)
+      await new Promise(resolve=>trial.close(resolve))
+    }
+
+    await p.goto(pathToFileURL(abs('Parallax.html')).href)
+    await p.waitForSelector('.Revise')
+    await replay()
+    await click('measure')
+    await p.locator('.source').filter({hasText:'Device run'}).waitFor({timeout:35000})
+    await has('4,718,592 matching values','#foot')
+    await click('source')
+    await click('restart')
+    await p.waitForSelector('.Supported')
+    await click('advance')
+    await has('36%','.pooled')
+    for(const width of [320,375,390,660,768,900,1024,1440]) {
+      await p.setViewportSize({width,height:900})
+      await fits()
+    }
+    await p.setViewportSize({width:1440,height:960})
+    await p.goto(url)
+    if(process.env.PARALLAX_TOUR!=='0') await require('./tour.cjs')(p,abs)
+    assert.deepEqual(external,[])
+    assert.deepEqual(errors,[])
+    console.log('PASS · deploy/start.sh, NASA benchmark over HTTP and file://, raw timing export, replay, source lines, exclusions, Markdown, notebook drift + reload, scope, Hold, CSV rejection + import, watch failure + recovery, 8 widths. Chromium',browser.version())
+    console.log('Page errors:',errors.length,'External page requests:',external.length)
+    await fs.writeFile(abs('evidence/browser.txt'),[
+      'PASS · Headless Chromium '+browser.version()+' on Node '+process.version,
+      'sh deploy/start.sh → real localhost HTTP, plus standalone file://',
+      'NASA benchmark · 24 pairs, 4,718,592 equal output checks per run over HTTP and file://',
+      'Verified raw JSON + Markdown downloads, scope change, synthetic replay, exclusions, note drift after reload, low coverage, malformed and valid imports.',
+      'Watch HTTP handler with an injected changing file reader · pause, hide stale data, recover, navigate into isolated lab and return to source.',
+      'Offline connector UI over HTTP and file:// · all four stages, inspect 8 pairs by keyboard, JSON receipt matches.',
+      'Loopback Sprite-mode handler with injected discovery and replies · withdrawal, restart history, denial, 1 GET per service start.',
+      'Replay widths without page overflow · 320, 375, 390, 660, 768, 900, 1024, 1440. Recorded run checked at 390 and 1440.',
+      'Page errors 0 · external page requests 0 · no live connector.',
+      ''
+    ].join('\n'))
+  }finally{
+    if(trial?.listening) trial.close()
+    if(watcher?.listening) watcher.close()
+    await browser?.close()
+    if(server && server.exitCode===null) {
+      const stopped=once(server,'exit')
+      server.kill('SIGTERM')
+      await stopped
+    }
+  }
+}
+testBrowser().catch(e=>{console.error(e);process.exitCode=1})

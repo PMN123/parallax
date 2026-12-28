@@ -1,0 +1,24 @@
+{
+  "node": "v22.20.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "seed": 12262026,
+  "checks": 200,
+  "medianComparisons": 600,
+  "discrepancies": 0,
+  "runsPerInput": 100,
+  "warmupsPerInput": 10,
+  "metric": "Wall time for one in-memory evaluate call including CSV validation and wording, nearest-rank percentiles. Excludes browser, file and connector work.",
+  "samples": [
+    {
+      "rows": 16,
+      "p50_ms": 0.0301,
+      "p95_ms": 0.0966
+    },
+    {
+      "rows": 500,
+      "p50_ms": 0.5258,
+      "p95_ms": 1.0102
+    }
+  ]
+}

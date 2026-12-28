@@ -1,0 +1,10 @@
+filter,tile,v1_us,v2_us,v1_setup,v2_setup,quality,order
+3px,tile-1,3674,2481,R1,R1,pass,AB
+7px,tile-1,5576,2591,R1,R1,pass,AB
+15px,tile-1,10649,2352,R1,R1,pass,AB
+3px,tile-2,3373,2210,R1,R1,pass,BA
+7px,tile-2,5516,2208,R1,R1,pass,BA
+15px,tile-2,10905,2337,R1,R1,pass,BA
+3px,tile-3,3168,2197,R1,R1,pass,AB
+7px,tile-3,5558,2222,R1,R1,pass,AB
+15px,tile-3,11273,2212,R1,R1,pass,AB

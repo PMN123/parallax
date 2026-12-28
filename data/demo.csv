@@ -1,0 +1,17 @@
+camera,scene,v1_ms,v2_ms,v1_setup,v2_setup,quality,order
+Lyra,lake,10000,5200,R1,R1,pass,AB
+Lyra,ridge,12000,6000,R1,R1,pass,BA
+Lyra,dome,15000,7200,R1,R1,pass,AB
+Vega,lake,10000,6200,R1,R1,pass,BA
+Vega,ridge,15000,9000,R1,R1,pass,AB
+Vega,dome,12000,6960,R1,R1,pass,BA
+Cygnus,lake,15000,9900,R1,R1,pass,AB
+Cygnus,ridge,12000,7800,R1,R1,pass,BA
+Cygnus,dome,10000,6400,R1,R1,pass,AB
+Cygnus,mesa,10000,11100,R1,R1,pass,BA
+Cygnus,fjord,12000,13080,R1,R1,pass,BA
+Cygnus,cliffs,15000,16050,R1,R1,pass,BA
+Cygnus,peak,14000,14700,R1,R1,pass,BA
+Lyra,lake,10000,5200,R1,R1,pass,AB
+Vega,fjord,10000,2500,R1,R2,pass,AB
+Cygnus,forest,15000,3000,R1,R1,fail,AB

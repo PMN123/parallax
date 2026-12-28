@@ -1,0 +1,9 @@
+PASS · Headless Chromium 151.0.7922.34 on Node v22.20.0
+sh deploy/start.sh → real localhost HTTP, plus standalone file://
+NASA benchmark · 24 pairs, 4,718,592 equal output checks per run over HTTP and file://
+Verified raw JSON + Markdown downloads, scope change, synthetic replay, exclusions, note drift after reload, low coverage, malformed and valid imports.
+Watch HTTP handler with an injected changing file reader · pause, hide stale data, recover, navigate into isolated lab and return to source.
+Offline connector UI over HTTP and file:// · all four stages, inspect 8 pairs by keyboard, JSON receipt matches.
+Loopback Sprite-mode handler with injected discovery and replies · withdrawal, restart history, denial, 1 GET per service start.
+Replay widths without page overflow · 320, 375, 390, 660, 768, 900, 1024, 1440. Recorded run checked at 390 and 1440.
+Page errors 0 · external page requests 0 · no live connector.

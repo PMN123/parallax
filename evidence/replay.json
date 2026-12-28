@@ -1,0 +1,403 @@
+{
+  "kind": "Offline rehearsal with injected Sprites discovery and GitHub responses",
+  "discovery": 4,
+  "gets": 4,
+  "steps": [
+    {
+      "event": "First read",
+      "status": 200,
+      "blob": "055a40d05e33969fa350347c7600bc0adb0b1f93",
+      "priorBlob": null,
+      "pairs": 9,
+      "claims": [
+        {
+          "name": "README headline",
+          "policy": {
+            "target": 50,
+            "minimum": 3,
+            "cameras": [
+              "3px",
+              "7px",
+              "15px"
+            ]
+          },
+          "verdict": "Revise",
+          "prior": null,
+          "withdrawn": false,
+          "focus": "3px",
+          "median": "32.47%",
+          "pooled": "59.97%",
+          "lines": [
+            2,
+            5,
+            8
+          ],
+          "changes": [],
+          "reason": "The pooled median clears 50%, but 3px shows 32.47% less time.",
+          "next": "Retest 3px on new tiles with alternating run order. It has the largest shortfall."
+        },
+        {
+          "name": "Wide filters",
+          "policy": {
+            "target": 50,
+            "minimum": 3,
+            "cameras": [
+              "7px",
+              "15px"
+            ]
+          },
+          "verdict": "Supported",
+          "prior": null,
+          "withdrawn": false,
+          "focus": "7px",
+          "median": "59.97%",
+          "pooled": "68.97%",
+          "lines": [
+            3,
+            6,
+            9
+          ],
+          "changes": [],
+          "reason": "The smallest reduction is 59.97% on 7px, across 3 pairs.",
+          "next": "Retest 7px on new tiles with alternating run order. It has the smallest margin over the goal."
+        },
+        {
+          "name": "Regression check",
+          "policy": {
+            "target": 32,
+            "minimum": 3,
+            "cameras": [
+              "3px",
+              "7px",
+              "15px"
+            ]
+          },
+          "verdict": "Supported",
+          "prior": null,
+          "withdrawn": false,
+          "focus": "3px",
+          "median": "32.47%",
+          "pooled": "59.97%",
+          "lines": [
+            2,
+            5,
+            8
+          ],
+          "changes": [],
+          "reason": "The smallest reduction is 32.47% on 3px, across 3 pairs.",
+          "next": "Every 3px miss ran direct first. Run fresh tiles in reverse order to check for an order effect."
+        }
+      ]
+    },
+    {
+      "event": "Access denied",
+      "status": 503,
+      "error": "DENIED",
+      "evidenceWithheld": true
+    },
+    {
+      "event": "Access restored",
+      "status": 200,
+      "blob": "96c62642e06202a2dc88b58011300e9540489a23",
+      "priorBlob": "055a40d05e33969fa350347c7600bc0adb0b1f93",
+      "pairs": 24,
+      "claims": [
+        {
+          "name": "README headline",
+          "policy": {
+            "target": 50,
+            "minimum": 3,
+            "cameras": [
+              "3px",
+              "7px",
+              "15px"
+            ]
+          },
+          "verdict": "Revise",
+          "prior": "Revise",
+          "withdrawn": false,
+          "focus": "3px",
+          "median": "30.44%",
+          "pooled": "59.08%",
+          "lines": [
+            2,
+            5,
+            8,
+            11,
+            14,
+            17,
+            20,
+            23
+          ],
+          "changes": [
+            {
+              "name": "3px",
+              "from": "32.47%",
+              "to": "30.44%",
+              "flipped": false
+            },
+            {
+              "name": "7px",
+              "from": "59.97%",
+              "to": "59.08%",
+              "flipped": false
+            },
+            {
+              "name": "15px",
+              "from": "78.57%",
+              "to": "79.81%",
+              "flipped": false
+            }
+          ],
+          "reason": "The pooled median clears 50%, but 3px shows 30.44% less time.",
+          "next": "Retest 3px on new tiles with alternating run order. It has the largest shortfall."
+        },
+        {
+          "name": "Wide filters",
+          "policy": {
+            "target": 50,
+            "minimum": 3,
+            "cameras": [
+              "7px",
+              "15px"
+            ]
+          },
+          "verdict": "Supported",
+          "prior": "Supported",
+          "withdrawn": false,
+          "focus": "7px",
+          "median": "59.08%",
+          "pooled": "68.89%",
+          "lines": [
+            3,
+            6,
+            9,
+            12,
+            15,
+            18,
+            21,
+            24
+          ],
+          "changes": [
+            {
+              "name": "7px",
+              "from": "59.97%",
+              "to": "59.08%",
+              "flipped": false
+            },
+            {
+              "name": "15px",
+              "from": "78.57%",
+              "to": "79.81%",
+              "flipped": false
+            }
+          ],
+          "reason": "The smallest reduction is 59.08% on 7px, across 8 pairs.",
+          "next": "Retest 7px on new tiles with alternating run order. It has the smallest margin over the goal."
+        },
+        {
+          "name": "Regression check",
+          "policy": {
+            "target": 32,
+            "minimum": 3,
+            "cameras": [
+              "3px",
+              "7px",
+              "15px"
+            ]
+          },
+          "verdict": "Revise",
+          "prior": "Supported",
+          "withdrawn": true,
+          "focus": "3px",
+          "median": "30.44%",
+          "pooled": "59.08%",
+          "lines": [
+            2,
+            5,
+            8,
+            11,
+            14,
+            17,
+            20,
+            23
+          ],
+          "changes": [
+            {
+              "name": "3px",
+              "from": "32.47%",
+              "to": "30.44%",
+              "flipped": true
+            },
+            {
+              "name": "7px",
+              "from": "59.97%",
+              "to": "59.08%",
+              "flipped": false
+            },
+            {
+              "name": "15px",
+              "from": "78.57%",
+              "to": "79.81%",
+              "flipped": false
+            }
+          ],
+          "reason": "The pooled median clears 32%, but 3px shows 30.44% less time.",
+          "next": "Retest 3px on new tiles with alternating run order. It has the largest shortfall."
+        }
+      ]
+    },
+    {
+      "event": "Same file after restart",
+      "status": 200,
+      "blob": "96c62642e06202a2dc88b58011300e9540489a23",
+      "priorBlob": "055a40d05e33969fa350347c7600bc0adb0b1f93",
+      "pairs": 24,
+      "claims": [
+        {
+          "name": "README headline",
+          "policy": {
+            "target": 50,
+            "minimum": 3,
+            "cameras": [
+              "3px",
+              "7px",
+              "15px"
+            ]
+          },
+          "verdict": "Revise",
+          "prior": "Revise",
+          "withdrawn": false,
+          "focus": "3px",
+          "median": "30.44%",
+          "pooled": "59.08%",
+          "lines": [
+            2,
+            5,
+            8,
+            11,
+            14,
+            17,
+            20,
+            23
+          ],
+          "changes": [
+            {
+              "name": "3px",
+              "from": "32.47%",
+              "to": "30.44%",
+              "flipped": false
+            },
+            {
+              "name": "7px",
+              "from": "59.97%",
+              "to": "59.08%",
+              "flipped": false
+            },
+            {
+              "name": "15px",
+              "from": "78.57%",
+              "to": "79.81%",
+              "flipped": false
+            }
+          ],
+          "reason": "The pooled median clears 50%, but 3px shows 30.44% less time.",
+          "next": "Retest 3px on new tiles with alternating run order. It has the largest shortfall."
+        },
+        {
+          "name": "Wide filters",
+          "policy": {
+            "target": 50,
+            "minimum": 3,
+            "cameras": [
+              "7px",
+              "15px"
+            ]
+          },
+          "verdict": "Supported",
+          "prior": "Supported",
+          "withdrawn": false,
+          "focus": "7px",
+          "median": "59.08%",
+          "pooled": "68.89%",
+          "lines": [
+            3,
+            6,
+            9,
+            12,
+            15,
+            18,
+            21,
+            24
+          ],
+          "changes": [
+            {
+              "name": "7px",
+              "from": "59.97%",
+              "to": "59.08%",
+              "flipped": false
+            },
+            {
+              "name": "15px",
+              "from": "78.57%",
+              "to": "79.81%",
+              "flipped": false
+            }
+          ],
+          "reason": "The smallest reduction is 59.08% on 7px, across 8 pairs.",
+          "next": "Retest 7px on new tiles with alternating run order. It has the smallest margin over the goal."
+        },
+        {
+          "name": "Regression check",
+          "policy": {
+            "target": 32,
+            "minimum": 3,
+            "cameras": [
+              "3px",
+              "7px",
+              "15px"
+            ]
+          },
+          "verdict": "Revise",
+          "prior": "Supported",
+          "withdrawn": true,
+          "focus": "3px",
+          "median": "30.44%",
+          "pooled": "59.08%",
+          "lines": [
+            2,
+            5,
+            8,
+            11,
+            14,
+            17,
+            20,
+            23
+          ],
+          "changes": [
+            {
+              "name": "3px",
+              "from": "32.47%",
+              "to": "30.44%",
+              "flipped": true
+            },
+            {
+              "name": "7px",
+              "from": "59.97%",
+              "to": "59.08%",
+              "flipped": false
+            },
+            {
+              "name": "15px",
+              "from": "78.57%",
+              "to": "79.81%",
+              "flipped": false
+            }
+          ],
+          "reason": "The pooled median clears 32%, but 3px shows 30.44% less time.",
+          "next": "Retest 3px on new tiles with alternating run order. It has the largest shortfall."
+        }
+      ]
+    }
+  ]
+}

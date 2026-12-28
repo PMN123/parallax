@@ -1,0 +1,13 @@
+.parallax/
+.state-test-*/
+validation/
+.env
+.env.*
+*.pem
+*.key
+node_modules/
+__pycache__/
+*.tar.gz
+parallax.sha256
+evidence/local-run.*
+.DS_Store
