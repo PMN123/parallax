@@ -3,6 +3,7 @@ import sys
 sys.dont_write_bytecode = True
 import argparse
 import os
+import posixpath
 import re
 import subprocess
 import tarfile
@@ -38,7 +39,7 @@ def inspect(files):
             if link.startswith(('https://','http://','#','data:')):
                 continue
             dest=PurePosixPath(name).parent/link.split('#')[0]
-            check(str(dest) in files, 'Unresolved link in '+name+' to '+link)
+            check(posixpath.normpath(str(dest)) in files, 'Unresolved link in '+name+' to '+link)
     print('PASS · local links and private marker scan')
 
 def verify(keep):

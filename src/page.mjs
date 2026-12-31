@@ -38,5 +38,16 @@ export async function tourPage() {
     return '<li><button aria-controls="film"><time datetime="PT'+i*4+'S">0:'+String(i*4).padStart(2,'0')+
       '</time><span>'+words+'</span></button></li>'
   })
+  const results=JSON.parse(await read('evidence/sprite.json'))
+  const stages=['First read','Access denied','Access restored']
+  const facts=['24 timing pairs · Revise','Report withheld','Same file · Revise']
+  if (results.length!==3) throw Error('Missing Sprite checks')
+  const checks=results.map(({checkedAt,status},i)=>{
+    if(new Date(checkedAt).toISOString()!==checkedAt || status!==[200,503,200][i])
+      throw Error('Unexpected Sprite receipt')
+    return '<li><time datetime="'+checkedAt+'">'+checkedAt.slice(11,19)+' UTC</time>'+
+      '<strong>'+stages[i]+'</strong><span>HTTP '+status+' · '+facts[i]+'</span></li>'
+  })
   return (await read('web/tour.html')).replace('<!-- CUES -->',()=>list.join('\n'))
+    .replace('<!-- CHECKS -->',()=>checks.join('\n'))
 }

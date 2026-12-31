@@ -2,7 +2,9 @@
 
 **Can a README say “half the compute time” if one workload misses?** Parallax is a personal agent that rechecks benchmark claims when new results arrive. It remembers the last two validated versions, flags claims that lost support and shows the exact rows behind its recommendation.
 
-[Open the standalone app](Parallax.html) · [48-second tour with transcript](index.html) · [MP4](evidence/walkthrough.mp4) · [Offline connector replay](Parallax.html#connector)
+[Try the app](https://pmn123.github.io/parallax/Parallax.html) · [48-second demo](https://pmn123.github.io/parallax/) · [Fly Sprites test](https://pmn123.github.io/parallax/#sprite) · [Source data](data/observations.csv)
+
+**Tested on Fly Sprites on December 31.** A Custom API connector let the agent read one public benchmark file through a separate private Sprite. When we blocked that file, Parallax stopped serving its cached report. After access returned, it verified the same 24 pairs and recommended revising the claim. [Inspect the three checks](evidence/sprite.json) or [reproduce the setup](GATEWAY.md#private-feed). The temporary services have been removed.
 
 ![Parallax flags the 3px result even though the pooled median passes.](evidence/measured.png)
 
@@ -29,7 +31,9 @@ For a local app use `sh deploy/start.sh`. For a watched file use `sh deploy/star
 
 ### What runs on a Sprite
 
-The [Sprites 2 adapter](GATEWAY.md) discovers one approved GitHub connection and requests one fixed CSV. It verifies the returned Git blob and parses the pairs. Before anyone opens a browser, the server rechecks [three rules](data/watchlist.json) against both revisions. A failed read withholds current evidence. With refresh disabled the service reads at startup only. An idle Sprite can suspend, so a fresh read can require an explicit service restart.
+The [Sprites 2 adapter](GATEWAY.md) discovers one approved connection and requests one fixed CSV. The default uses GitHub. An [optional private feed](GATEWAY.md#private-feed) uses a Fly Custom API connector to read Parallax’s public benchmark without GitHub account access. Run `node --test test/feed.test.mjs` to exercise that path offline.
+
+The agent verifies the returned Git blob and parses the pairs. Before anyone opens a browser, the server rechecks [three rules](data/watchlist.json) against both revisions. A failed read withholds current evidence. With refresh disabled the service reads at startup only. An idle Sprite can suspend, so a fresh read can require an explicit service restart.
 
 | Route in watch or Sprite mode | Result |
 | --- | --- |
@@ -49,4 +53,4 @@ The service has no account isolation. Its safe demonstration input is the review
 
 Rebuild both offline HTML files with `node build.mjs`. To reproduce the reviewed source archive with Python 3.10+, run `python3 tools/package.py` followed by `python3 tools/verify.py`. The verifier compares the allowlist and bytes, tests a fresh extraction and rebuilds the archive. It expects the stock observed log. Verify with the same Python and compression library for byte identity. A new measurement or video recording changes the evidence files.
 
-This release documents a local test. A live Fly Sprite and GitHub connector require separate verification. The runtime uses deterministic rules and no model key.
+The runtime uses deterministic rules and needs no model key. The [local player](index.html) and [offline app](Parallax.html) remain usable without a Fly account. The direct GitHub OAuth adapter has only been exercised offline.

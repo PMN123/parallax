@@ -4,6 +4,9 @@ import { createHash } from 'node:crypto'
 import { promisify } from 'node:util'
 
 const filePath = 'data/observations.csv'
+const feedRepo = 'PMN123/parallax'
+const contentsPath = repo => `/repos/${repo}/contents/${filePath}`
+export const feedPath = contentsPath(feedRepo)
 const maxFile = 64 * 1024
 const maxEnvelope = 128 * 1024
 const utf8 = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true })
@@ -15,11 +18,11 @@ export function gitBlob(bytes) {
 // Never propagate discovery output, upstream error bodies, URLs or raw exceptions.
 const messages = {
   CONFIG: 'Expected a reviewed repository and connection ID.',
-  DISCOVERY: 'GitHub connector discovery failed.',
-  UNAVAILABLE: 'The GitHub connector is unavailable to this Sprite.',
+  DISCOVERY: 'Connector discovery failed.',
+  UNAVAILABLE: 'The connector is unavailable to this Sprite.',
   RESTRICTED: 'Discovery reported that this Sprite does not have access.',
   AUTH: 'The gateway or provider rejected authentication.',
-  MISMATCH: 'The discovered gateway differs from the approved GitHub connection.',
+  MISMATCH: 'The discovered gateway differs from the approved connection.',
   DENIED: 'The connector denied the observation request.',
   MISSING: 'The observation file or gateway was unavailable.',
   RATE_LIMIT: 'The connector rate limit was reached.',
@@ -38,15 +41,18 @@ class GatewayError extends Error {
   }
 }
 
-export async function discoverGitHub(run=promisify(execFile)) {
-  const { stdout } = await run('sprite-env', ['connectors', 'find', 'github'], {
+async function findConnector(query, run=promisify(execFile)) {
+  const { stdout } = await run('sprite-env', ['connectors', 'find', query], {
     encoding: 'utf8', timeout: 3000, killSignal: 'SIGKILL', maxBuffer: 64 * 1024,
     env: { PATH: process.env.PATH },
   })
   return JSON.parse(stdout)
 }
 
-async function reviewedGateway(connectionId, discover) {
+export const discoverGitHub = run => findConnector('github', run)
+export const discoverFeed = run => findConnector('parallax-feed', run)
+
+async function reviewedGateway(connectionId, provider, discover) {
   let result
   try {
     result = await discover()
@@ -55,7 +61,7 @@ async function reviewedGateway(connectionId, discover) {
   }
   if (result?.match === 'restricted') throw new GatewayError('RESTRICTED')
   if (result?.match !== 'connected') throw new GatewayError('UNAVAILABLE')
-  const base = `http://sprite.internal/v1/gateway/github/${connectionId}`
+  const base = `http://sprite.internal/v1/gateway/${provider}/${connectionId}`
   const found = result.connector?.gateway_base_url
   if (found !== base && found !== base + '/') throw new GatewayError('MISMATCH')
   return base
@@ -116,24 +122,24 @@ function decodeFile(file) {
 }
 
 export function checkedConfig(config) {
-  const { repo, connectionId } = config ?? {}
+  const { repo, connectionId, feedProvider } = config ?? {}
   if (typeof repo !== 'string' || !/^[a-z0-9][a-z0-9-]{0,38}\/[a-z0-9_][a-z0-9_.-]{0,99}$/i.test(repo) ||
       /\.git$/i.test(repo) || typeof connectionId !== 'string' || !/^[a-z0-9_-]{1,128}$/i.test(connectionId)) {
     throw new GatewayError('CONFIG')
   }
-  return {repo,connectionId}
+  if (feedProvider === undefined) return {repo,connectionId}
+  // Pin the literal provider segment reviewed by the operator. An empty
+  // setting or unexpected route must never fall back to GitHub OAuth.
+  if (repo !== feedRepo || !['custom_api','custom-api','custom','parallax-feed'].includes(feedProvider)) {
+    throw new GatewayError('CONFIG')
+  }
+  return {repo,connectionId,feedProvider}
 }
 
-/** Config is trusted server-side policy. The caller must validate CSV semantics separately. */
-export async function readObservations(config, { discover = discoverGitHub, fetchImpl = fetch } = {}) {
-  const {repo,connectionId}=checkedConfig(config)
-  const base = await reviewedGateway(connectionId, discover)
-  const signal = AbortSignal.timeout(5000)
+async function fetchFile(url, fetchImpl, timeout, headers) {
+  const signal = AbortSignal.timeout(timeout)
   try {
-    const response = await fetchImpl(`${base}/repos/${repo}/contents/${filePath}`, {
-      method: 'GET', redirect: 'manual', credentials: 'omit', signal,
-      headers: { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2026-03-10' },
-    })
+    const response = await fetchImpl(url, { method: 'GET', redirect: 'manual', credentials: 'omit', signal, headers })
     return decodeFile(await readEnvelope(response))
   } catch (error) {
     if (error instanceof GatewayError) throw error
@@ -142,4 +148,20 @@ export async function readObservations(config, { discover = discoverGitHub, fetc
     }
     throw new GatewayError('TRANSPORT')
   }
+}
+
+const gitHeaders = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2026-03-10' }
+
+// Called only by the separate feed service. Never a fallback for a connector failure.
+export function readPublicFeed(fetchImpl = fetch) {
+  return fetchFile('https://api.github.com'+feedPath, fetchImpl, 3500,
+    {...gitHeaders, 'User-Agent':'Parallax-Benchmark-Feed'})
+}
+
+/** Config is trusted server-side policy. The caller must validate CSV semantics separately. */
+export async function readObservations(config, { discover, fetchImpl = fetch } = {}) {
+  const {repo,connectionId,feedProvider}=checkedConfig(config)
+  const base = await reviewedGateway(connectionId, feedProvider ?? 'github',
+    discover ?? (feedProvider ? discoverFeed : discoverGitHub))
+  return fetchFile(base+contentsPath(repo), fetchImpl, 5000, feedProvider ? {Accept:'application/json'} : {...gitHeaders})
 }

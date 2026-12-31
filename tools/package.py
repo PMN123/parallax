@@ -8,16 +8,16 @@ import tarfile
 ROOT = Path(__file__).resolve().parent.parent
 FILES = """
 README.md METHOD.md DEMO.md DEPLOY.md GATEWAY.md
-index.html Parallax.html build.mjs server.mjs gateway.mjs
+index.html Parallax.html build.mjs server.mjs gateway.mjs feed.mjs
 src/agent.mjs src/bench.mjs src/page.mjs src/watchlist.mjs
 web/shell.html web/sky.mjs web/ui.mjs web/flow.mjs web/style.css web/tour.html
 deploy/install.sh deploy/start.sh
 data/nasa-4851.jpg data/demo.csv data/observations.csv data/recorded.csv data/first-nine.csv data/watchlist.json
-test/agent.test.mjs test/benchmark.test.mjs test/gateway.test.mjs test/server.test.mjs test/replay.test.mjs
+test/agent.test.mjs test/benchmark.test.mjs test/gateway.test.mjs test/server.test.mjs test/replay.test.mjs test/feed.test.mjs test/receipt.test.mjs
 tools/benchmark.mjs tools/measure.mjs tools/audit.mjs tools/browser.cjs tools/player.cjs tools/tour.cjs
 tools/package.py tools/verify.py tools/smoke.mjs tools/replay.mjs tools/proof.mjs
 evidence/CHECKS.md evidence/recorded.json evidence/browser-run.json evidence/browser.txt evidence/metrics.json
-evidence/tests.txt evidence/measured.md evidence/review.md evidence/audit.txt evidence/replay.json
+evidence/tests.txt evidence/measured.md evidence/review.md evidence/audit.txt evidence/replay.json evidence/sprite.json
 evidence/walkthrough.mp4 evidence/walkthrough.vtt evidence/walkthrough.srt evidence/poster.jpg
 evidence/measured.png evidence/measured-mobile.png evidence/connector.png evidence/player.png evidence/player.txt
 """.split()

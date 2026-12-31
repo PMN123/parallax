@@ -21,9 +21,13 @@ async function player() {
     await p.waitForFunction(()=>document.querySelector('video').readyState>=1)
     assert.equal(await p.locator('video').evaluate(v=>v.duration),48)
     assert.equal(await p.locator('ol button').count(),12)
+    assert.equal(await p.locator('#sprite li').count(),3)
+    await p.locator('a[href="#sprite"]').click()
+    assert.match(await p.locator('#sprite').innerText(),/HTTP 503 · Report withheld/)
+    await p.evaluate(()=>scrollTo(0,0))
     const fits=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     await fits()
-    await p.screenshot({path:path.join(root,'evidence/player.png'),fullPage:true})
+    await p.evaluate(()=>document.fonts.ready)
     for(const width of [320,375,390,680,768,880,1024,1440]){
       await p.setViewportSize({width,height:900})
       await fits()
@@ -37,6 +41,11 @@ async function player() {
         return !v.paused && !v.seeking && v.currentTime>n*4 && v.currentTime<n*4+3
       },i)
       assert.equal(await button.getAttribute('aria-current'),'time')
+      if(i===0) {
+        await p.waitForFunction(()=>document.querySelector('video').currentTime>=1.25)
+        await p.evaluate(()=>scrollTo(0,0))
+        await p.screenshot({path:path.join(root,'evidence/player.png'),fullPage:true})
+      }
       await p.locator('video').evaluate(v=>v.pause())
     }
     await p.locator('a[href="Parallax.html#connector"]').click()

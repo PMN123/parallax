@@ -1,6 +1,6 @@
-# GitHub connector contract
+# Reading a benchmark through Fly Sprites
 
-The live path is implemented for [Sprites 2](https://docs.fly.io/sprites/sprites-2/connectors). The bundled test injects both discovery and HTTP replies. No live credential, account, deployment or permission is implied. See [the deployment runbook](DEPLOY.md).
+The December 31 [private Sprite test](evidence/CHECKS.md) used a [Sprites 2](https://docs.fly.io/sprites/sprites-2/connectors) Custom API connector. It required no GitHub OAuth access. The offline rehearsal injects discovery and HTTP replies. See [the deployment runbook](DEPLOY.md).
 
 ### Rehearse offline
 
@@ -18,7 +18,18 @@ The test constructs a fresh service four times over one isolated temporary direc
 | Recovery | Full 24 pairs | 200. The 3px median falls to 30.44%. The 32% rule loses support. |
 | Restart | Same full file | 200. The previous nine-pair version is still available for comparison. |
 
-### What a real read does
+### Private feed
+
+**Tested on two private Sprites.** The feed reads one public file anonymously. The agent uses an authenticated [Custom API connector](https://docs.fly.io/sprites/api/2026-12-01/connectors/create-a-custom-api-connector) to reach the feed. Neither process needs a GitHub credential. The agent has no direct fallback. Run `node --test test/feed.test.mjs` to exercise both HTTP handlers and the snapshot verifier with simulated upstream replies.
+
+1. Check approvals, remaining credit and [spend limits](https://docs.fly.io/sprites/sprites-2/spend-limits) for **both** Sprites. Limits reset monthly in UTC, may lag by five minutes and exclude cold storage and storage egress. Leave room in the combined budget for those charges. Follow the preliminary checks in [DEPLOY.md](DEPLOY.md). Skip its GitHub OAuth step for this path.
+2. On the separate feed Sprite, install just `feed.mjs` and `gateway.mjs`. Run `node feed.mjs --private-sprite` as the named HTTP service `feed` on port 8091. Keep its [service URL](https://docs.fly.io/sprites/concepts/services) private, with no public or internal access grants. Fly authenticates requests before the handler. Verify that anonymous requests fail. The handler itself has no login and must never be exposed directly.
+3. An authorized administrator outside both Sprites can use a [short-lived child token](https://docs.fly.io/sprites/sprites-2/scoped-tokens) limited to the feed Sprite, service and port. For a feed Sprite named `parallax-source`, the policy would be `{"ttl":900,"sprites":{"parallax-source":["proxy"]},"services":{"feed":[8091]},"privileges":["service.proxy"]}`. Verify the actual restrictions. Never give a parent token to a connector, agent or feed.
+4. Use a new, unused connector name `parallax-feed`. A name collision updates an existing connector. Set its base to the authenticated HTTPS feed service origin and use the child as its Bearer credential. Restrict access to the one agent Sprite by unique label and set [allowed endpoints](https://docs.fly.io/sprites/concepts/connectors) to the single path `/repos/PMN123/parallax/contents/data/observations.csv`. Verify the policy and reachable Sprites. The feed permits only a GET on that exact path, discards inbound headers, requests [the public GitHub file](https://docs.github.com/en/rest/repos/contents#get-repository-content) with a 3.5 s timeout and returns only validated file fields.
+5. Check `sprite-env connectors find parallax-feed` privately on the agent Sprite. Verify the approved connection and copy the exact provider segment between `/v1/gateway/` and the connection ID. Fly returned `custom_api` during the December 31 test and accepted the authenticated HTTPS service URL. Stop if lookup fails or the slug falls outside the adapter’s explicit allowlist. Keep the feed private.
+6. Set `PARALLAX_REPO=PMN123/parallax` and `PARALLAX_CONNECTION_ID` to the reviewed ID in the agent’s service configuration. Add `PARALLAX_FEED_PROVIDER` with the reviewed segment to the start command in step 5 of [DEPLOY.md](DEPLOY.md). Leave refresh off. Verify a fresh `node tools/proof.mjs full` result and matching Fly usage. Check that a denied connector withholds evidence on restart. Revoke the child, remove the dedicated connection and retire the temporary resources after the authorized trial. Expiry prevents fresh reads and does not erase an existing snapshot.
+
+### Default GitHub connector
 
 1. Check trusted server configuration. Run `sprite-env connectors find github` with a 3 s timeout and 64 KiB output limit. Require a connected result and the exact approved [gateway base](https://docs.fly.io/sprites/concepts/connectors) at `http://sprite.internal/v1/gateway/github/<connectionId>`. A different best match stops the read.
 2. Make one GET on `/repos/<owner>/<repo>/contents/data/observations.csv` using [GitHub Contents](https://docs.github.com/en/rest/repos/contents#get-repository-content) on the default branch. Send no Authorization header. No redirects, download URLs, alternate accounts or provider fallback. A 5 s timeout covers the request and body.

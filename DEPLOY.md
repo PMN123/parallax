@@ -1,6 +1,6 @@
 # Parallax on Sprites 2
 
-**Operator runbook.** Verified locally against simulated replies. No live deployment has been tested. The remote steps can incur charges or change access. Review and approve the specific account, cost ceiling, repository, uploads, connector and visibility before acting. Stop at a failed check. No remote command is part of installation.
+**Operator runbook.** The [December 31 test](evidence/CHECKS.md) used the [private feed](GATEWAY.md#private-feed) on two temporary Sprites. The direct GitHub OAuth setup below has only been tested with simulated replies. Remote steps can incur charges or change access. Review the account, cost ceiling, uploads, connector and visibility before acting. No remote command is part of installation.
 
 ## 1. Local rehearsal
 
@@ -103,6 +103,8 @@ fly sprites exec -o "$ORG" -s "$SPRITE" --no-port-forward --timeout 2m -- sh -ec
 Record the real time, build output and matching digest. The last command is still simulated, even inside a Sprite.
 
 ## 4. Grant one reviewed GitHub path
+
+For the optional [private feed](GATEWAY.md#private-feed), replace this section with its Custom API setup and include the additional provider setting in step 5. A private feed trial needs a separate service and its own authorization and budget checks.
 
 Use a separate GitHub OAuth connector. Keep access denied until the administrator verifies account, effective privileges and scope. Use the unique Sprite label, no allow-all grant, and the exact file path below. [Endpoint filters](https://docs.fly.io/sprites/concepts/connectors) constrain paths, not HTTP methods. Review OAuth rights separately. Check the authorized Sprite list again after any label change or fork.
 

@@ -64,7 +64,7 @@ export function diskState(config,dir=new URL('./.parallax/',import.meta.url)) {
   if (!dir.pathname.endsWith('/')) throw Error('Expected a state directory URL')
   const folder=fileURLToPath(dir).replace(/\/+$/,'')
   const path=new URL('last.json',dir)
-  const key=config.repo+'@'+config.connectionId
+  const key=config.repo+'@'+config.connectionId+(config.feedProvider?'#'+config.feedProvider:'')
   function validated({csv,sha}) {
     parseCSV(csv)
     if (gitBlob(csv)!==sha) throw Error('Checkpoint integrity mismatch')
@@ -162,7 +162,8 @@ if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const mode=args[0]?.slice(2) ?? 'demo'
   const port=Number(process.env.PORT ?? 8080)
   if (!Number.isInteger(port) || port<0 || port>65535) throw Error('Invalid PORT')
-  const config={repo:process.env.PARALLAX_REPO,connectionId:process.env.PARALLAX_CONNECTION_ID}
+  const config={repo:process.env.PARALLAX_REPO,connectionId:process.env.PARALLAX_CONNECTION_ID,
+    feedProvider:process.env.PARALLAX_FEED_PROVIDER}
   if (mode==='sprite') checkedConfig(config)
   const options=mode==='sprite'?{state:diskState(config),interval:refreshSeconds(process.env.PARALLAX_REFRESH_SECONDS)}:{}
   const server=await application({mode,config,...options})

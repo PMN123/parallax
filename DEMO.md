@@ -2,7 +2,7 @@
 
 [Chapter player](index.html) · [MP4](evidence/walkthrough.mp4) · [WebVTT](evidence/walkthrough.vtt) · [SRT](evidence/walkthrough.srt) · [Interactive lab](Parallax.html)
 
-The film is silent with visible English captions. The transcript buttons in the player jump to the corresponding scene. This is a walkthrough of the local app, edited from 24 browser captures with highlighted controls. The connector section plays an offline test. It contains no live Fly or GitHub activity.
+The film is silent with visible English captions. The transcript buttons in the player jump to the corresponding scene. This is a walkthrough of the local app, edited from 24 browser captures with highlighted controls. The connector section plays an offline test. The [December 31 Fly checks](index.html#sprite) appear separately below the video. Codex assisted with implementation, testing, and the deployment trial.
 
 | Start | What appears and what it means |
 | --- | --- |

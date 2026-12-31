@@ -1,0 +1,31 @@
+[
+  {
+    "mode": "sprite",
+    "checkedAt": "2026-12-31T07:29:12.153Z",
+    "status": 200,
+    "blob": "96c62642e06202a2dc88b58011300e9540489a23",
+    "priorBlob": null,
+    "pairs": 24,
+    "verdict": "Revise",
+    "rules": 3,
+    "withdrawn": 0
+  },
+  {
+    "mode": "sprite",
+    "checkedAt": "2026-12-31T07:29:49.623Z",
+    "status": 503,
+    "error": "DENIED",
+    "evidenceWithheld": true
+  },
+  {
+    "mode": "sprite",
+    "checkedAt": "2026-12-31T07:30:04.847Z",
+    "status": 200,
+    "blob": "96c62642e06202a2dc88b58011300e9540489a23",
+    "priorBlob": null,
+    "pairs": 24,
+    "verdict": "Revise",
+    "rules": 3,
+    "withdrawn": 0
+  }
+]

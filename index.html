@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Parallax · A 48-second tour</title>
+<meta name="description" content="A 59.08% median hides a 30.44% miss. See Parallax check a README claim and learn how the Fly Sprites agent handled an access denial.">
+<meta property="og:title" content="Parallax · Can the README say “half the time”?">
+<meta property="og:description" content="Watch the 48-second demo and inspect the three checks from a private Fly Sprites run.">
+<meta property="og:image" content="https://pmn123.github.io/parallax/evidence/measured.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 0 0,#201d37 0%,#0d0e19 62%);color:#f4f2ff;min-height:100vh;font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
@@ -37,6 +42,17 @@ footer div{display:flex;gap:13px;flex-wrap:wrap}
 details{padding:17px 0;border-top:1px solid #34334c;font-size:15px}
 summary{cursor:pointer;color:#ded8fa;font-weight:600}
 details p{margin:14px 0;max-width:87ch}
+.trial{border-top:1px solid #484365;padding:24px 0;scroll-margin-top:18px}
+.trial h2{margin:0 0 8px;font:normal clamp(25px,3vw,36px)/1.2 Georgia,serif;letter-spacing:-.6px}
+.trial p{max-width:85ch;margin-bottom:14px}
+.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:18px 0;gap:18px}
+.checks li{display:grid;padding:13px 0 5px;border-top:2px solid #89dec4;gap:4px}
+.checks li:nth-child(2){border-color:#ffc787}
+.checks time{color:#bdbbd6}
+.checks strong{font-size:19px;font-weight:600}
+.checks span{font-size:15px;color:#d6d4ef}
+.trial .links{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:15px;margin-bottom:0}
+@media(max-width:740px){.checks{grid-template-columns:1fr;gap:9px}.checks li{grid-template-columns:1fr auto;align-items:center;gap:3px}.checks time{grid-column:2;grid-row:1}.checks span{grid-column:1/-1}.checks strong{font-size:17px}}
 @media(max-width:860px){
   .player{grid-template-columns:1fr}
   ol{flex:initial;max-height:250px}
@@ -54,7 +70,7 @@ details p{margin:14px 0;max-width:87ch}
     <nav aria-label="Try Parallax"><a href="Parallax.html#connector">Explore the replay</a><a class="primary" href="Parallax.html">Open the app ↗</a></nav>
   </header>
   <h1>Can the README say <span>“half the time”?</span></h1>
-  <p>Parallax checks performance claims against each workload. This local tour uses measured timings and a simulated Sprites connector.</p>
+  <p>Across 24 pairs, the median saving was 59.08%. At 3px it was only 30.44%. Watch the offline replay or <a href="#sprite">see what happened on Fly Sprites</a>.</p>
   <div class="player">
     <video id="film" controls playsinline preload="metadata" poster="evidence/poster.jpg" aria-label="Parallax offline walkthrough, silent with visible captions">
       <source src="evidence/walkthrough.mp4" type="video/mp4">
@@ -80,6 +96,15 @@ details p{margin:14px 0;max-width:87ch}
     <span>48 seconds · Silent · Open captions</span>
     <div><a href="evidence/walkthrough.mp4" download>Video</a><a href="evidence/walkthrough.vtt" download>WebVTT</a><a href="evidence/walkthrough.srt" download>SRT</a><a href="DEMO.md">Visual description</a></div>
   </footer>
+  <section class="trial" id="sprite" aria-labelledby="runTitle">
+    <h2 id="runTitle">What happens when access disappears?</h2>
+    <p>On December 31, 2026, Parallax ran on a private Fly Sprite. It used a Custom API connector to read one public CSV through a second, private Sprite. We blocked the file and then restored access, restarting the agent after each change.</p>
+    <ul class="checks"><li><time datetime="2026-12-31T07:29:12.153Z">07:29:12 UTC</time><strong>First read</strong><span>HTTP 200 · 24 timing pairs · Revise</span></li>
+<li><time datetime="2026-12-31T07:29:49.623Z">07:29:49 UTC</time><strong>Access denied</strong><span>HTTP 503 · Report withheld</span></li>
+<li><time datetime="2026-12-31T07:30:04.847Z">07:30:04 UTC</time><strong>Access restored</strong><span>HTTP 200 · Same file · Revise</span></li></ul>
+    <p>When the connector refused the read, Parallax hid the old report. Once access returned, it checked the same file and flagged the 3px result again. Both temporary Sprites have been removed. The video above shows a separate, simulated replay.</p>
+    <p class="links"><a href="evidence/sprite.json">Inspect all three checks</a><a href="data/observations.csv">View timing pairs</a><a href="https://github.com/PMN123/parallax">Read the source ↗</a></p>
+  </section>
   <details><summary>What was measured?</summary>
     <p>The local Node run compared direct and sliding sums on eight tiles of a NASA star map. Median savings were 30.44% at 3px, 59.08% at 7px and 79.81% at 15px. The 59.08% pooled median hides the 3px miss. Measurements vary by device. <a href="METHOD.md">Read the method</a>.</p>
     <p>The replay uses the first three tiles, then all eight. It simulates discovery and GitHub responses, including a denial. The 32% threshold was chosen after seeing these results to illustrate a change. <a href="evidence/replay.json">Inspect the test receipt</a>.</p>
